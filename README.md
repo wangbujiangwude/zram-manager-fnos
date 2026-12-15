@@ -43,7 +43,7 @@ https://raw.githubusercontent.com/wangbujiangwude/fndepot-source/main/fnpack.jso
 - SSH 执行：
 
 ```bash
-appcenter-cli install-fpk /path/to/zram-manager_1.1.0_arm.fpk -v 1
+appcenter-cli install-fpk /path/to/zram-manager_1.2.0_arm.fpk -v 1
 ```
 
 安装要求：ARM64 架构、fnOS 1.1.8 及以上。
@@ -67,14 +67,19 @@ fnOS 默认启用了内核 zswap（zstd）。开启压缩交换后，换出的�
 关闭前需要先把压缩换出的数据换回物理内存。应用会先判断可用内存是否足够，不足时拒绝直接关闭并给出提示；强制关闭可能造成短暂卡顿甚至 OOM，请谨慎。
 
 **卸载会还原系统吗？**
-卸载应用会停止自启并清理应用自身的服务文件，但已写入的 zram / 压缩配置保持原状，不影响 NAS 正常启动。
+卸载应用会停止网关并清理应用自身的服务文件：若当前由应用自带服务接管压缩，卸载时会按现有配置自动切回系统 `zramswap` 继续提供压缩交换；配置保留在 `/etc/zram-manager.conf`，重装后沿用上次设置，不影响 NAS 正常启动。
 
 **同版本为什么安装不上 / 升级怎么办？**
 同 appname 已安装时直接安装不会覆盖升级：需先在应用中心卸载旧版，再安装新版。
 
 ## 更新日志
 
-**1.1（当前版本）**
+**1.2（当前版本）**
+- 🆕 开发者与发布者改为「老汪不讲武德」，链接指向 GitHub 仓库与哔哩哔哩
+- 🆕 应用介绍重排为老汪风格，补充企鹅群、公众号、GitHub、哔哩哔哩与公众号二维码
+- 🐛 修复卸载时删除配置或停掉压缩交换的问题，卸载自动切回系统 zramswap 并保留配置
+
+**1.1**
 - 🆕 压缩比 / 已节省合并 zswap 与 zram 真实数据，修复 fnOS 默认 zswap 接管时显示「—」
 - 🆕 概览新增「压缩引擎」与动态说明，展示当前由 zswap（zstd）还是 zram 承担压缩
 - 🆕 zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19），通过内核 `algorithm_params` 生效
@@ -90,8 +95,18 @@ fnOS 默认启用了内核 zswap（zstd）。开启压缩交换后，换出的�
 - 🆕 内存余量预检：更改大小或关闭前评估换出数据，余量不足时拦截并提示，可二次确认强制执行
 - 🆕 蓝白紫简约圆角界面，适配桌面与窄屏，实时刷新内存与压缩统计
 
+## 关注
+
+企鹅群：1132993836　微信公众号：老汪巨靠谱
+
+- GitHub：<https://github.com/wangbujiangwude/zram-manager-fnos>
+- 哔哩哔哩：<https://space.bilibili.com/493481214>
+
+![微信公众号 · 老汪巨靠谱](docs/wechat-qr.png)
+
 ## 说明与反馈
 
+- 开发者 / 发布者：老汪不讲武德
 - 本仓库**仅发布 FPK 安装包与说明文档，不公开源码**。
 - 打包、安装与飞牛适配问题请在本仓库开 Issue 反馈。
 - 外部应用源收录：<https://github.com/wangbujiangwude/fndepot-source>
