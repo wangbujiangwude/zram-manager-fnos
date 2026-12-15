@@ -43,7 +43,7 @@ https://raw.githubusercontent.com/wangbujiangwude/fndepot-source/main/fnpack.jso
 - SSH 执行：
 
 ```bash
-appcenter-cli install-fpk /path/to/zram-manager_1.2.0_arm.fpk -v 1
+appcenter-cli install-fpk /path/to/zram-manager_1.2.1_arm.fpk -v 1
 ```
 
 安装要求：ARM64 架构、fnOS 1.1.8 及以上。
@@ -74,7 +74,12 @@ fnOS 默认启用了内核 zswap（zstd）。开启压缩交换后，换出的�
 
 ## 更新日志
 
-**1.2（当前版本）**
+**1.2.1（当前版本）**
+- 🐛 修复暂无换出数据时压缩比显示 0.2×、已节省 0 B 的失真
+- 🆕 无换出数据时提示「压缩已就绪，暂无换出数据」并解释内存宽裕时不换出
+- 🧩 压缩比与已节省仅在真实换出数据 ≥1MB 时展示
+
+**1.2**
 - 🆕 开发者与发布者改为「老汪不讲武德」，链接指向 GitHub 仓库与哔哩哔哩
 - 🆕 应用介绍重排为老汪风格，补充企鹅群、公众号、GitHub、哔哩哔哩与公众号二维码
 - 🐛 修复卸载时删除配置或停掉压缩交换的问题，卸载自动切回系统 zramswap 并保留配置
