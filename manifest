@@ -1,0 +1,15 @@
+appname                    = zram-manager
+version                    = 1.1.0
+display_name               = 内存压缩
+desc                       = 飞牛原生 zram 内存压缩管理：图形化一键开启/关闭、调整压缩大小与算法，自动开机自启，用压缩内存给 NAS 扩容。目前仅支持 ARM64。
+platform                   = arm
+source                     = thirdparty
+os_min_version             = 1.1.8
+maintainer                 = TIEGANBUJIANGWUDE
+distributor                = TIEGANBUJIANGWUDE
+distributor_url            = https://www.workbuddy.cn
+desktop_uidir              = ui
+desktop_applaunchname      = zram-manager.Application
+checkport                  = false
+disable_authorization_path = true
+checksum                   = 0d584b34594dd6827994d3ce7a67125d

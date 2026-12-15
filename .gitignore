@@ -1,0 +1,4 @@
+release/
+_excluded_local/
+*.bundle
+_shot_*.png
