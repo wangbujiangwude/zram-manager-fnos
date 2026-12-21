@@ -1,7 +1,7 @@
 appname                    = zram-manager
-version                    = 1.5.0
+version                    = 1.6.0
 display_name               = 内存压缩
-desc                       = 给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用：支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调压缩大小、算法与 zstd 等级，自动开机自启。<br>内存优先时 zswap(zstd) → zram → 磁盘 swapfile 三级依次兜底；仅磁盘模式可关闭 zswap，换出页直写硬盘几乎不占内存（适合 SSD 寿命充足、内存很小的用户）。<br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>更改大小、切换模式或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM；磁盘 swapfile 至少预留 10 GB 安全空间。<br>运行趋势曲线（1 小时～7 天）与交换区 ≥90% 满载提示；告警推送到企业微信 / 飞书 / 钉钉 / ntfy / Bark；一键健康诊断（内核、容量、磁盘、开机单元、OOM、日志）与报告复制；磁盘 swapfile 可自选存储卷（/vol1、/vol2…）；删除 swapfile 可选覆写擦除；关于页检查更新与卸载说明。<br>高级设置：可调 zswap 池上限 / 接受阈值 / 压缩算法（重启后自动重放），以及实验性 zram 回写（把不常用压缩页回写到磁盘后备文件，腾出内存空间）。<br><b>x86_64 与 ARM64 飞牛 NAS 通用</b>（纯脚本实现），需 fnOS 1.1.8 及以上。<br>企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>GitHub：<a href="https://github.com/wangbujiangwude/zram-manager-fnos" target="_blank">wangbujiangwude/zram-manager-fnos</a><br>哔哩哔哩：<a href="https://space.bilibili.com/493481214" target="_blank">space.bilibili.com/493481214</a><br><img src="https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/docs/wechat-qr.png" alt="微信公众号 · 老汪巨靠谱" width="720" height="263">
+desc                       = 给飞牛 NAS 用的图形化内存压缩与三级存储（zram + 磁盘 swapfile）管理应用：支持「仅内存」「内存 + 磁盘后备」「仅磁盘」三种模式，一键开启 / 关闭，可调压缩大小、算法与 zstd 等级，自动开机自启。<br>内存优先时 zswap(zstd) → zram → 磁盘 swapfile 三级依次兜底；仅磁盘模式可关闭 zswap，换出页直写硬盘几乎不占内存（适合 SSD 寿命充足、内存很小的用户）。<br>压缩比与已节省内存合并 zswap 与 zram 真实数据统计；支持 zstd / lz4 等内核算法，zstd 支持压缩等级（默认 3 / 高压缩 9 / 更高 15 / 极限 19）。<br>更改大小、切换模式或关闭前评估内存余量，不足时拦截并提示二次确认，避免把 NAS 拖进 OOM；磁盘 swapfile 至少预留 10 GB 安全空间。<br>运行趋势曲线（1 小时～7 天）与交换区 ≥90% 满载提示；告警推送到企业微信 / 飞书 / 钉钉 / ntfy / Bark；一键健康诊断（内核、容量、磁盘、开机单元、OOM、日志）与报告复制；磁盘 swapfile 可自选存储卷（/vol1、/vol2…）；删除 swapfile 可选覆写擦除；关于页检查更新与卸载说明。<br>高级设置：可调 zswap 池上限 / 接受阈值 / 压缩算法（重启后自动重放），以及实验性 zram 回写（把不常用压缩页回写到磁盘后备文件，腾出内存空间）。<br>v1.6：vm.swappiness 可调并开机重放；进程 Swap 占用排行；配置快照 + 操作日志 + 一键回滚；告警支持恢复通知、每日摘要与静默时段；回写支持「立即回写一次」；配置 JSON 导出 / 导入；第二个磁盘 swapfile 多卷并行。<br>v1.7：自动调优建议（按内存与 24 小时峰值推荐，一键采纳）；API Token + Prometheus 指标 /api/metrics；可选 TCP 端口对外暴露指标；SSE 实时推送状态。<br><b>x86_64 与 ARM64 飞牛 NAS 通用</b>（纯脚本实现），需 fnOS 1.1.8 及以上。<br>企鹅群：1132993836　微信公众号：老汪巨靠谱<br><br>GitHub：<a href="https://github.com/wangbujiangwude/zram-manager-fnos" target="_blank">wangbujiangwude/zram-manager-fnos</a><br>哔哩哔哩：<a href="https://space.bilibili.com/493481214" target="_blank">space.bilibili.com/493481214</a><br><img src="https://raw.githubusercontent.com/wangbujiangwude/zram-manager-fnos/main/docs/wechat-qr.png" alt="微信公众号 · 老汪巨靠谱" width="720" height="263">
 platform                   = all
 source                     = thirdparty
 os_min_version             = 1.1.8
@@ -13,4 +13,4 @@ desktop_uidir              = ui
 desktop_applaunchname      = zram-manager.Application
 checkport                  = false
 disable_authorization_path = true
-checksum                   = 1baaf99dd5732e8eb922c8fb464651de
+checksum                   = 19463369982063868b7b146332a374aa
