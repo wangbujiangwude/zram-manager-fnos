@@ -84,7 +84,7 @@ https://raw.githubusercontent.com/wangbujiangwude/fndepot-source/main/fnpack.jso
 - SSH 执行：
 
 ```bash
-appcenter-cli install-fpk /path/to/zram-manager_1.7.0_all.fpk -v 1
+appcenter-cli install-fpk /path/to/zram-manager_1.7.1_all.fpk -v 1
 ```
 
 安装要求：ARM64 或 x86_64 架构、fnOS 1.1.8 及以上。
@@ -131,7 +131,10 @@ fnOS 默认启用了内核 zswap（zstd）。开启压缩交换后，换出的�
 
 ## 更新日志
 
-**1.7（当前版本）**
+**1.7.1（当前版本）**
+- 🧩 界面恢复为此前的经典风格，1.7 新功能入口保持不变
+
+**1.7**
 - 🆕 新增启动失败自动回退，单元异常时自动还原系统默认 zramswap
 - 🆕 新增内存压力 PSI 曲线、健康诊断检查与告警事件
 - 🆕 新增内核 OOM 强杀记录，诊断页可查看最近 20 条
